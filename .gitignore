@@ -1,0 +1,10 @@
+data/
+output/
+__pycache__/
+*.db
+.venv/
+.superpowers/
+.pytest_cache/
+docs/
+CLAUDE.md
+PROGRESS.md
