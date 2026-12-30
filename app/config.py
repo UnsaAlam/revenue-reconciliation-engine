@@ -1,4 +1,5 @@
 """Project-wide tunables. No magic numbers in logic modules — everything lives here."""
+import os
 
 # --- Matching ---
 EMAIL_MATCH_IS_GATE = True        # no email match -> never a candidate
@@ -21,6 +22,8 @@ FEE_PCT = "0.029"                # processor cut, Decimal string
 FEE_FIXED_CENTS = 30            # fixed per-charge fee
 
 # --- Locations ---
-DB_PATH = "reconciliation.db"
-DATA_DIR = "data"
-OUTPUT_DIR = "output"
+# Vercel only allows writing under /tmp, and that space is cleared between instances.
+_BASE = "/tmp/" if os.getenv("VERCEL") else ""
+DB_PATH = _BASE + "reconciliation.db"
+DATA_DIR = _BASE + "data"
+OUTPUT_DIR = _BASE + "output"
