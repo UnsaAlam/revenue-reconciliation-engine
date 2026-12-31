@@ -2,6 +2,7 @@
 import json
 
 from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.responses import RedirectResponse
 
 from app import config, datagen, ingest, matcher, revenue
 from app.auth import CHALLENGE, check_basic_header
@@ -19,6 +20,10 @@ def create_app(db_path: str) -> FastAPI:
             return Response("Login required", status_code=401, headers=CHALLENGE)
         return await call_next(request)
     # ponytail: one connection for the app's lifetime; a pool if concurrency matters
+
+    @app.get("/", include_in_schema=False)
+    def home():
+        return RedirectResponse("/docs")
 
     @app.post("/generate", status_code=201)
     def generate_sample_data(seed: int | None = None):
