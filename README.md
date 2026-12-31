@@ -1,6 +1,6 @@
 # Revenue Reconciliation Engine
 
-a Revenue Reconciliation Engine that automatically matches sales orders to payment processor charges when the two systems share no transaction ID.
+Revenue Reconciliation Engine that automatically matches sales orders to payment processor charges when the two systems share no transaction ID.
 
 The system ingests order and charge CSV exports, normalises emails and timestamps to UTC, and applies hard gates before scoring every candidate pair on time and amount. Orders are auto-matched only when the confidence score and the lead over the runner-up are clear, and each charge is claimed by one order only. Anything uncertain goes to an exceptions queue under one of six typed reasons, with full scoring evidence attached. It also calculates net revenue in USD cents after fees and currency conversion.
 
