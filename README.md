@@ -2,6 +2,15 @@
 
 Matches course-platform orders to payment-processor charges that share no ID, using email, amount and time. Uncertain cases go to a review queue, and net revenue is reported in USD.
 
+## Tech Stack
+
+| Area | Tools |
+|---|---|
+| Language | Python |
+| API | FastAPI, Uvicorn |
+| Data | SQLite, CSV |
+| Testing and deployment | pytest, Vercel |
+
 ## Architecture
 
 ```mermaid
