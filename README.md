@@ -1,6 +1,10 @@
 # Revenue Reconciliation Engine
 
-Matches course-platform orders to payment-processor charges that share no ID, using email, amount and time. Uncertain cases go to a review queue, and net revenue is reported in USD.
+a Revenue Reconciliation Engine that automatically matches sales orders to payment processor charges when the two systems share no transaction ID.
+
+The system ingests order and charge CSV exports, normalises emails and timestamps to UTC, and applies hard gates before scoring every candidate pair on time and amount. Orders are auto-matched only when the confidence score and the lead over the runner-up are clear, and each charge is claimed by one order only. Anything uncertain goes to an exceptions queue under one of six typed reasons, with full scoring evidence attached. It also calculates net revenue in USD cents after fees and currency conversion.
+
+Built with Python, FastAPI, SQLite and pytest, it exposes a command line and a six-route REST API, produces matched-transactions and exceptions CSV reports, and snapshots the thresholds of every run for a complete audit trail.
 
 ## Tech Stack
 
